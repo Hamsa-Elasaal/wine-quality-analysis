@@ -264,10 +264,11 @@ write.csv(per_class, "outputs/tables/lda_class_metrics.csv", row.names = FALSE)
 accuracy <- sum(diag(confusion)) / sum(confusion)
 balanced_accuracy <- mean(per_class$recall, na.rm = TRUE)
 macro_f1 <- mean(per_class$f1_score, na.rm = TRUE)
-majority_baseline <- max(table(train_data$quality_group)) / nrow(test_data)
+majority_class <- names(which.max(table(train_data$quality_group)))
+majority_baseline <- mean(test_data$quality_group == majority_class)
 
 model_metrics <- data.frame(
-  metric = c("Accuracy", "Balanced accuracy", "Macro F1", "Training majority-class proportion"),
+  metric = c("Accuracy", "Balanced accuracy", "Macro F1", "Majority-class baseline accuracy"),
   value = c(accuracy, balanced_accuracy, macro_f1, majority_baseline)
 )
 write.csv(model_metrics, "outputs/tables/lda_overall_metrics.csv", row.names = FALSE)
