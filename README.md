@@ -1,41 +1,114 @@
-# Wine Quality Analysis
+# Red Wine Quality: Multivariate Analysis and Classification
 
-Which chemical properties distinguish wine quality classes?
+An R-based statistical analysis of the UCI Red Wine Quality dataset. The project investigates how physicochemical measurements relate to sensory quality, explores latent structure, identifies data-driven groups, and evaluates a discriminant classifier.
 
-## The question
+> **Reproducibility note:** The repository previously stated that four factors explained 61% of variance and that classification accuracy was 95%. Those figures were not supported by runnable code in the repository. They are not presented as verified findings here. Run the analysis to generate fresh, reproducible results.
 
-Which chemical properties distinguish wine quality classes?
+## Research questions
 
-## The data
+1. How are the 11 physicochemical measurements distributed and correlated?
+2. Do the measurements support a lower-dimensional factor structure?
+3. Can wines be grouped using their factor scores, and how distinct are those groups?
+4. How well can linear discriminant analysis (LDA) classify wines into broad quality groups?
 
-1,599 red wines with 11 physicochemical properties (public UCI Wine Quality dataset). The CSV is **not included**.
+## Dataset
 
-## The method
+- **Source:** UCI Machine Learning Repository, [Wine Quality](https://archive.ics.uci.edu/dataset/ wine+quality) (red wine file).
+- **Observations:** 1,599 red wine samples.
+- **Predictors:** 11 physicochemical measurements.
+- **Outcome:** Sensory quality score (integer rating).
+- **File:** `winequality-red.csv` (downloaded automatically by the script; not committed).
 
-Factor analysis to reduce the 11 properties, discriminant analysis to classify quality, and clustering to check the natural groups, all in R.
+The dataset contains repeated rows. The script reports duplicate counts but does not silently remove them. This preserves the original sample and makes the data-handling decision transparent.
 
-## Main finding
+## Methods
 
-Four factors explain 61% of the variance, and discriminant analysis classifies quality at 95%.
+### 1. Data validation and exploratory analysis
+Checks expected columns, data types, missing values, duplicate rows and class distribution. Produces descriptive statistics and a predictor correlation matrix.
 
-## Tools used
+### 2. Exploratory factor analysis
+Standardizes the 11 predictors, reports the Kaiser-Meyer-Olkin measure and Bartlett's test, and uses parallel analysis to guide factor retention. Maximum-likelihood factor analysis with varimax rotation is then fitted. Factor retention and explained variance are determined from the data at runtime, not hard-coded.
 
-`R`
+### 3. Clustering
+K-means clustering is applied to standardized factor scores. Candidate solutions from 2 to 6 clusters are compared using mean silhouette width. This is an exploratory grouping exercise, not evidence that objectively distinct wine types exist.
 
-## How to run / reproduce
+### 4. Linear discriminant analysis
+For a practical classification task, the original quality score is grouped into three ordered categories:
 
-No runnable code is included. Download `winequality-red.csv` from the UCI repository, then reproduce the factor, discriminant and cluster steps in R as described above.
+- **Poor:** quality score 4 or below
+- **Average:** quality scores 5–6
+- **Good:** quality score 7 or above
 
-## Contents
+A stratified 70/30 train/test split is used. LDA is evaluated on the held-out test set using a confusion matrix, per-class precision/recall/F1, overall accuracy, balanced accuracy and macro F1. A majority-class baseline is also reported.
 
-- README.md — this file.
+The class boundaries are an analytical choice for this project, not official UCI categories. Because the classes are imbalanced, accuracy should never be interpreted alone.
 
-## Notes
+## Repository structure
 
-- No raw datasets, exam papers, lecture material, or third-party work are included in this repository.
-- Where a dataset is public, the source is named above so you can download it yourself.
-- Anything not verifiable from the project material is marked **TODO**.
+```text
+.
+├── R/
+│   └── analysis.R
+├── data/
+│   └── raw/                 # downloaded locally; not committed
+├── outputs/
+│   ├── figures/
+│   ├── tables/
+│   └── session_info.txt
+├── .gitignore
+├── README.md
+└── requirements.R
+```
+
+## How to run
+
+1. Install R (4.2 or later recommended).
+2. Open a terminal in the repository root.
+3. Install the required packages:
+
+   ```r
+   source("requirements.R")
+   ```
+
+4. Run the complete analysis:
+
+   ```bash
+   Rscript R/analysis.R
+   ```
+
+The script downloads the red wine CSV from UCI on the first run and saves all generated tables and figures under `outputs/`. An internet connection is required for the initial download. You can also place the official file at `data/raw/winequality-red.csv` before running.
+
+## Main outputs
+
+**Tables**
+- Data validation summary
+- Descriptive statistics and quality distribution
+- Predictor correlation matrix
+- KMO and Bartlett factorability tests
+- Factor loadings and variance explained
+- Factor scores
+- Clustering silhouette comparison and assignments
+- LDA confusion matrix, class metrics and overall metrics
+
+**Figures**
+- Quality score distribution
+- Predictor correlation matrix
+- Parallel analysis scree plot
+
+## Interpretation and limitations
+
+- Factor analysis is exploratory; the selected solution depends on the data and retention criteria.
+- K-means and silhouette width provide one view of cluster structure and do not establish natural or causal groups.
+- The quality score is based on sensory assessment and is not a direct measure of consumer preference or commercial value.
+- The three-class outcome simplifies an ordinal score and loses information.
+- A single holdout split can produce variable estimates. For a final model comparison, repeated stratified cross-validation should be added and results reported with uncertainty.
+- LDA assumes class-conditional multivariate normality and a common covariance matrix. Diagnostics and alternative classifiers should be considered before making deployment claims.
+- This analysis is observational and does not support causal conclusions.
+
+## Tools
+
+R · Exploratory Data Analysis · Multivariate Statistics · Factor Analysis · K-means Clustering · Linear Discriminant Analysis · Model Evaluation
 
 ---
 
-Hamsa Hani Elassal · [github.com/Hamsa-Elasaal](https://github.com/Hamsa-Elasaal)
+Created by [Hamsa Elassal](https://github.com/Hamsa-Elasaal).
