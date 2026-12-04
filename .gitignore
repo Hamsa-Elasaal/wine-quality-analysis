@@ -1,6 +1,7 @@
 data/
-*.csv
 *.xlsx
 *.pbix
 .env
 .DS_Store
+.Rhistory
+.RData
