@@ -232,7 +232,7 @@ class_rows <- split(seq_len(nrow(model_wine)), model_wine$quality_group)
 train_rows <- unlist(lapply(class_rows, function(index) {
   sample(index, size = max(1, floor(0.70 * length(index))))
 }), use.names = FALSE)
-test_rows <- setdiff(seq_len(nrow(wine)), train_rows)
+test_rows <- setdiff(seq_len(nrow(model_wine)), train_rows)
 
 train_data <- model_wine[train_rows, c(predictor_names, "quality_group"), drop = FALSE]
 test_data <- model_wine[test_rows, c(predictor_names, "quality_group"), drop = FALSE]
