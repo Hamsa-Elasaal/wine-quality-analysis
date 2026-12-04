@@ -213,27 +213,34 @@ write.csv(cluster_output, "outputs/tables/cluster_assignments.csv", row.names = 
 #    Class cut-offs are explicit and retained consistently:
 #    Poor <= 4, Average = 5-6, Good >= 7.
 # ---------------------------------------------------------------------------
-wine$quality_group <- cut(
-  wine$quality,
+# Exact duplicate records can otherwise appear in both training and test sets.
+# Keep the full data for descriptive, factor and clustering analyses, but use
+# unique records for the holdout classification evaluation.
+model_wine <- unique(wine)
+model_wine$quality_group <- cut(
+  model_wine$quality,
   breaks = c(-Inf, 4, 6, Inf),
   labels = c("Poor", "Average", "Good")
 )
-wine$quality_group <- factor(wine$quality_group, levels = c("Poor", "Average", "Good"))
+model_wine$quality_group <- factor(
+  model_wine$quality_group,
+  levels = c("Poor", "Average", "Good")
+)
 
 set.seed(2026)
-class_rows <- split(seq_len(nrow(wine)), wine$quality_group)
+class_rows <- split(seq_len(nrow(model_wine)), model_wine$quality_group)
 train_rows <- unlist(lapply(class_rows, function(index) {
   sample(index, size = max(1, floor(0.70 * length(index))))
 }), use.names = FALSE)
 test_rows <- setdiff(seq_len(nrow(wine)), train_rows)
 
-train_data <- wine[train_rows, c(predictor_names, "quality_group"), drop = FALSE]
-test_data <- wine[test_rows, c(predictor_names, "quality_group"), drop = FALSE]
+train_data <- model_wine[train_rows, c(predictor_names, "quality_group"), drop = FALSE]
+test_data <- model_wine[test_rows, c(predictor_names, "quality_group"), drop = FALSE]
 
 lda_fit <- MASS::lda(quality_group ~ ., data = train_data)
 lda_prediction <- predict(lda_fit, newdata = test_data)$class
 
-class_levels <- levels(wine$quality_group)
+class_levels <- levels(model_wine$quality_group)
 confusion <- table(
   Actual = factor(test_data$quality_group, levels = class_levels),
   Predicted = factor(lda_prediction, levels = class_levels)
@@ -278,6 +285,7 @@ write.csv(model_metrics, "outputs/tables/lda_overall_metrics.csv", row.names = F
 # ---------------------------------------------------------------------------
 capture.output(sessionInfo(), file = "outputs/session_info.txt")
 
+message("Unique records used for LDA: ", nrow(model_wine), " of ", nrow(wine), " original rows.")
 message("Analysis complete. Review the CSV tables and PNG figures in outputs/.")
 message("Holdout accuracy: ", round(accuracy, 3))
 message("Holdout balanced accuracy: ", round(balanced_accuracy, 3))
