@@ -13,7 +13,7 @@ An R-based statistical analysis of the UCI Red Wine Quality dataset. The project
 
 ## Dataset
 
-- **Source:** UCI Machine Learning Repository, [Wine Quality](https://archive.ics.uci.edu/dataset/ wine+quality) (red wine file).
+- **Source:** UCI Machine Learning Repository, [Wine Quality](https://archive.ics.uci.edu/dataset/186/wine+quality) (red wine file).
 - **Observations:** 1,599 red wine samples.
 - **Predictors:** 11 physicochemical measurements.
 - **Outcome:** Sensory quality score (integer rating).
@@ -39,7 +39,7 @@ For a practical classification task, the original quality score is grouped into 
 - **Average:** quality scores 5–6
 - **Good:** quality score 7 or above
 
-A stratified 70/30 train/test split is used. LDA is evaluated on the held-out test set using a confusion matrix, per-class precision/recall/F1, overall accuracy, balanced accuracy and macro F1. A majority-class baseline is also reported.
+Exact duplicate rows are removed from the classification sample before splitting, preventing identical records from leaking across train and test sets; the full dataset is retained for descriptive and unsupervised analyses. A stratified 70/30 train/test split is used. LDA is evaluated on the held-out test set using a confusion matrix, per-class precision/recall/F1, overall accuracy, balanced accuracy and macro F1. A majority-class baseline is also reported.
 
 The class boundaries are an analytical choice for this project, not official UCI categories. Because the classes are imbalanced, accuracy should never be interpreted alone.
 
