@@ -1,4 +1,4 @@
-![Red Wine Quality](images/wine-banner.png)
+![Red Wine Quality](wine-banner.jpg)
 
 # Red Wine Quality: Multivariate Analysis in R
 
@@ -33,7 +33,7 @@ Source: Cortez, P., Cerdeira, A., Almeida, F., Matos, T. and Reis, J. (2009). *M
 - The scree plot and the eigenvalues put the cut at 3 to 4 factors: four components sit above the eigenvalue of 1, and the FA curve levels off after the third. A 4-factor principal axis model with oblimin/varimax rotation was kept.
 - FDA was used for classification because the multivariate normality and equal-covariance assumptions did not hold.
 
-![Scree plot](images/scree-plot.png)
+![Scree plot](scree-plot.jpg)
 
 ## Tools used
 
@@ -50,8 +50,8 @@ Source: Cortez, P., Cerdeira, A., Almeida, F., Matos, T. and Reis, J. (2009). *M
 - README.md: this file.
 - Wine.R: the full analysis script in R.
 - winequality-red.csv: the 1,599-row UCI Wine Quality dataset.
-- images/wine-banner.png: the banner above.
-- images/scree-plot.png: the scree plot above.
+- wine-banner.jpg: the banner above.
+- scree-plot.jpg: the scree plot above.
 - Red-Wine-Quality-Analysis.pdf: the 66-page presentation of this analysis.
 
 ## Notes
